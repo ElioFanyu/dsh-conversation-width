@@ -1,6 +1,6 @@
 {
   "name": "dsh-conversation-width",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "description": "Width controls for DSH — General Settings rows for the transcript column and the Settings dialog, plus a page presentation that shows Settings across the main area.",
   "type": "module",
   "main": "lib/index.js",
@@ -23,7 +23,9 @@
         "0.2.1-rc.5": "compatible",
         "0.2.2-rc.1": "compatible",
         "0.2.2-rc.2": "compatible",
-        "0.2.2-rc.3": "compatible"
+        "0.2.2-rc.3": "compatible",
+        "0.2.2-rc.4": "compatible",
+        "0.2.2-rc.5": "compatible"
       }
     },
     "bundle": {

@@ -147,26 +147,24 @@ right = viewport - (frame.right - trailingTrack)
 
 ## 兼容性
 
-已在 **DSH 0.2.2-rc.3** 的宿主上实测通过（1.2.0 新增的设置整页展示也在该版本上核实），同时兼容 0.2.2-rc.2、0.2.2-rc.1、0.2.1-rc.5、0.2.1-rc.3、0.2.1-rc.2、0.2.0-rc.2。
+已在 **DSH 0.2.2-rc.5** 的宿主上实测通过，同时兼容 0.2.2-rc.4、0.2.2-rc.3、0.2.2-rc.2、0.2.2-rc.1、0.2.1-rc.5、0.2.1-rc.3、0.2.1-rc.2、0.2.0-rc.2。
 
-插件依赖的宿主契约共十二项，逐项都对着宿主源码核过：
+插件依赖的宿主契约共十项，逐项都对着宿主源码核过：
 
-| 契约 | 位置 | 0.2.0-rc.2 | 0.2.1-rc.3 | 0.2.1-rc.5 | 0.2.2-rc.1 | 0.2.2-rc.2 | 0.2.2-rc.3 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 客户端插件判定：`dsh.client.platform === "web"` + `exports["./client"]` | `dsh-client-modules` 的 `resolveMeta` / `clientExportOf` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 设置项插槽 `settings.general.item`（list 槽，按 `order` 排序） | `dsh-client-ui-settings-general` 的 `renderSlot` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 注册形态 `{ name, id, order, locale }` | 同上，另有 `dsh-client-ui-chat` 等多处 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| `locale.register(ns, { zh, en })` | `dsh-client-locale` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 宽度偏好 key `dsh.conversation.contentWidth` | `dsh-client-ui-conversation` 的 `WIDTH_PREF_KEY` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| clamp 常量 `CONTENT_MIN = 640` / `CONTENT_EDGE_BUDGET = 176` | 同上 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 宽度轴落点 `[data-conversation-content]` 的父元素 + `--dsh-chat-user-width` | 同上 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 整页面板标记 `data-global-panel` | `dsh-client-ui-layout` 的 `MainPanel` | — | — | — | — | — | ✓ |
-| 设置弹窗锚点 `data-shortcut-modal="settings"` | `dsh-client-ui-settings-general` 的 `SettingsPanel` | — | — | — | — | — | ✓ |
-| 设置弹窗默认宽度 `width:800px` | 同上（`SettingsRoot.module.css`） | — | — | — | — | — | ✓ |
-| 设置弹窗兜底 `max-width:calc(100vw - 48px)` | 同上 | — | — | — | — | — | ✓ |
-| 整页内容上限 `max-width:960px` | `dsh-client-ui-plugin-manager` 的页面 CSS | — | — | — | — | — | ✓ |
+| 契约 | 位置 | 0.2.0-rc.2 | 0.2.1-rc.3 | 0.2.1-rc.5 | 0.2.2-rc.1 | 0.2.2-rc.2 | 0.2.2-rc.3 | 0.2.2-rc.5 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 客户端插件判定：`dsh.client.platform === "web"` + `exports["./client"]` | `dsh-client-modules` 的 `resolveMeta` / `clientExportOf` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 设置项插槽 `settings.general.item`（list 槽，按 `order` 排序） | `dsh-client-ui-settings-general` 的 `renderSlot` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 注册形态 `{ name, id, order, locale }` | 同上，另有 `dsh-client-ui-chat` 等多处 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `locale.register(ns, { zh, en })` | `dsh-client-locale` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 宽度偏好 key `dsh.conversation.contentWidth` | `dsh-client-ui-conversation` 的 `WIDTH_PREF_KEY` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| clamp 常量 `CONTENT_MIN = 640` / `CONTENT_EDGE_BUDGET = 176` | 同上 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 宽度轴落点 `[data-conversation-content]` 的父元素 + `--dsh-chat-user-width` | 同上 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 设置弹窗锚点 `data-shortcut-modal="settings"` | `dsh-client-ui-settings-general` 的 `SettingsPanel` | — | — | — | — | — | ✓ | ✓ |
+| 设置弹窗默认宽度 `width:800px` | 同上（`SettingsRoot.module.css`） | — | — | — | — | — | ✓ | ✓ |
+| 设置弹窗兜底 `max-width:calc(100vw - 48px)` | 同上 | — | — | — | — | — | ✓ | ✓ |
 
-表格里的 `—` 表示**没有在该版本上核实过**，不是「不兼容」。前七项契约在各自列出的版本上都逐字核过；后五项（页面宽度锚点）是 1.1.0 新增的依赖，只在 **0.2.2-rc.3** 上核实过，所以不往前追溯打勾。
+表格里的 `—` 表示**没有在该版本上核实过**，不是「不兼容」。前七项契约在各自列出的版本上都逐字核过；后三项（设置整页锚点）是 1.2.x 新增的依赖，只在 **0.2.2-rc.3 与 0.2.2-rc.5** 上核实过，所以不往前追溯打勾。
 
 `engines.dsh` 已声明为 `>=0.2.0-rc.2 <0.3.0`，宿主自己的 `evaluatePluginCompatibility()` 会读它（拿 `^0.3.0` 去试会得到 `REJECTED`，说明这个字段真的在生效）。
 
