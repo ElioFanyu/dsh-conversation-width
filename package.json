@@ -1,6 +1,6 @@
 {
   "name": "dsh-conversation-width",
-  "version": "1.2.9",
+  "version": "1.2.10",
   "description": "Width controls for DSH — General Settings rows for the transcript column and the Settings dialog, plus a page presentation that shows Settings across the main area.",
   "type": "module",
   "main": "lib/index.js",
@@ -12,7 +12,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.0-rc.2 <0.3.0"
+    "dsh": ">=0.2.0-rc.2 <0.4.0-0"
   },
   "dsh": {
     "compatibility": {
@@ -25,7 +25,8 @@
         "0.2.2-rc.2": "compatible",
         "0.2.2-rc.3": "compatible",
         "0.2.2-rc.4": "compatible",
-        "0.2.2-rc.5": "compatible"
+        "0.2.2-rc.5": "compatible",
+        "0.3.0-rc.4": "compatible"
       }
     },
     "bundle": {
@@ -45,7 +46,7 @@
     "README.md"
   ],
   "peerDependencies": {
-    "@deepseek-ai/dsh-client-locale": ">=0.2.0-rc.2 <0.3.0",
+    "@deepseek-ai/dsh-client-locale": ">=0.2.0-rc.2 <0.4.0-0",
     "react": "^18.2.0"
   },
   "peerDependenciesMeta": {
